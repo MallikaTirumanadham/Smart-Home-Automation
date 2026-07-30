@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🏠 Smart Home Automation IoT Dashboard (MERN Stack)
 
 A complete, production-ready **MERN Stack Smart Home Automation IoT Platform** built using **React.js (Vite)**, **Node.js**, **Express.js**, **MongoDB (Mongoose)**, and **Socket.io**.
@@ -119,3 +120,7 @@ Use the **Demo Account Switcher Bar** at the top of the app or log in with:
 - **GuestAccessKeys**: QR pass tokens, expiration date, guest email, and permitted devices.
 - **Subscriptions**: Stripe customer & subscription records.
 - **AuditLogs**: System security and operational activity logs.
+=======
+# smart Home Automation
+
+>>>>>>> f40c6e21d19a78f3b518073a98e47b5e2f5fd5cb

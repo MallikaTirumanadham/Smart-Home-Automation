@@ -1,0 +1,175 @@
+{
+  "info": {
+    "name": "Smart Home Automation IoT Dashboard API",
+    "description": "Complete Postman REST collection for MERN Smart Home Automation API (Auth, Devices, Routines, Guest Passes, Energy Analytics, Admin Diagnostics, Stripe).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Mercer\",\n  \"email\": \"resident@smarthome.io\",\n  \"password\": \"password123\",\n  \"role\": \"Resident\",\n  \"phone\": \"+1 555-0192\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"resident@smarthome.io\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Get Current Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. IoT Devices Hub",
+      "item": [
+        {
+          "name": "Get All Devices",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/devices?room=Living Room", "host": ["{{baseUrl}}"], "path": ["api", "devices"] }
+          }
+        },
+        {
+          "name": "Create New Device",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kitchen Smart Light\",\n  \"type\": \"light\",\n  \"room\": \"Kitchen\",\n  \"energyWatts\": 60\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/devices", "host": ["{{baseUrl}}"], "path": ["api", "devices"] }
+          }
+        },
+        {
+          "name": "Toggle Device Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": {\n    \"state\": \"on\",\n    \"brightness\": 90\n  }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/devices/:id", "host": ["{{baseUrl}}"], "path": ["api", "devices", ":id"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Automation Routines",
+      "item": [
+        {
+          "name": "Get Routines",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/routines", "host": ["{{baseUrl}}"], "path": ["api", "routines"] }
+          }
+        },
+        {
+          "name": "Execute Routine Manually",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/routines/:id/execute", "host": ["{{baseUrl}}"], "path": ["api", "routines", ":id", "execute"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. QR Guest Passes",
+      "item": [
+        {
+          "name": "Generate Guest Pass",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guestEmail\": \"guest@smarthome.io\",\n  \"guestName\": \"Jordan Smith\",\n  \"durationHours\": 24,\n  \"permittedDevices\": []\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/guests/generate", "host": ["{{baseUrl}}"], "path": ["api", "guests", "generate"] }
+          }
+        },
+        {
+          "name": "Validate Access Code",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accessCode\": \"PASS-GUEST-DEMO-2026\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/guests/validate", "host": ["{{baseUrl}}"], "path": ["api", "guests", "validate"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Admin & Energy Telemetry",
+      "item": [
+        {
+          "name": "Get Energy Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/energy/analytics", "host": ["{{baseUrl}}"], "path": ["api", "energy", "analytics"] }
+          }
+        },
+        {
+          "name": "Get System Diagnostics (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/diagnostics", "host": ["{{baseUrl}}"], "path": ["api", "admin", "diagnostics"] }
+          }
+        },
+        {
+          "name": "Get Audit Security Logs (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/audit-logs", "host": ["{{baseUrl}}"], "path": ["api", "admin", "audit-logs"] }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" }
+  ]
+}

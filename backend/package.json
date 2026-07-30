@@ -1,0 +1,22 @@
+{
+  "name": "smart-home-server",
+  "version": "1.0.0",
+  "description": "Smart Home Automation IoT Backend API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2",
+    "express-validator": "^7.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.2",
+    "qrcode": "^1.5.3",
+    "socket.io": "^4.8.3",
+    "stripe": "^15.10.0"
+  }
+}

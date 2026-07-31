@@ -7,7 +7,7 @@ const api = axios.create({
   },
 });
 
-// Request Interceptor: Attach JWT Token
+
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('smarthome_token');
@@ -19,7 +19,6 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response Interceptor: Handle 401 Unauthorized
 api.interceptors.response.use(
   (response) => response,
   (error) => {

@@ -52,7 +52,7 @@ export const SubscriptionCheckout = () => {
         <p style={{ color: 'var(--text-muted)' }}>Manage your IoT Smart Home membership tiers & billing parameters.</p>
       </div>
 
-      {/* Current Active Plan Card */}
+      
       <div className="glass-card" style={{ padding: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(59,130,246,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#3b82f6' }}>
@@ -79,7 +79,7 @@ export const SubscriptionCheckout = () => {
           <button disabled className="btn btn-secondary" style={{ marginTop: 'auto' }}>Current Plan</button>
         </div>
 
-        {/* Pro */}
+       
         <div className="glass-card" style={{ padding: '28px', display: 'flex', flexDirection: 'column', gap: '16px', border: user?.subscriptionTier === 'Pro' ? '2px solid var(--primary)' : '1px solid var(--glass-border)' }}>
           <span className="badge badge-success">Pro Resident</span>
           <h3 style={{ fontSize: '1.8rem', color: '#fff' }}>$19 <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>/ month</span></h3>
@@ -94,7 +94,7 @@ export const SubscriptionCheckout = () => {
           </button>
         </div>
 
-        {/* Enterprise */}
+       
         <div className="glass-card" style={{ padding: '28px', display: 'flex', flexDirection: 'column', gap: '16px', border: user?.subscriptionTier === 'Enterprise' ? '2px solid var(--accent-amber)' : '1px solid var(--glass-border)' }}>
           <span className="badge badge-warning">Enterprise Hub</span>
           <h3 style={{ fontSize: '1.8rem', color: '#fff' }}>$49 <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>/ month</span></h3>

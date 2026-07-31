@@ -109,7 +109,7 @@ export const ResidentDashboard = () => {
     }
   };
 
-  // Filtered devices
+
   const filteredDevices = devices.filter((d) => {
     const matchSearch = d.name.toLowerCase().includes(search.toLowerCase());
     const matchRoom = selectedRoom === 'All' || d.room === selectedRoom;
@@ -137,7 +137,6 @@ export const ResidentDashboard = () => {
         </div>
       </div>
 
-      {/* Energy Analytics Summary Gauges */}
       {analytics && (
         <EnergyGauges
           summary={analytics.summary}
@@ -187,9 +186,9 @@ export const ResidentDashboard = () => {
         </div>
       </div>
 
-      {/* Live Device Widgets Grid & Live WebSocket Feed Sidebar */}
+      
       <div style={{ display: 'grid', gridTemplateColumns: '3fr 1fr', gap: '24px' }}>
-        {/* Devices Grid */}
+       
         <div>
           <h3 style={{ fontSize: '1.2rem', color: '#fff', marginBottom: '16px' }}>
             Smart Devices ({filteredDevices.length})

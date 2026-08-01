@@ -45,6 +45,11 @@ app.use('/api/guests', require('./routes/guestRoutes'));
 app.use('/api/energy', require('./routes/energyRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/stripe', require('./routes/stripeRoutes'));
+// Root endpoint
+app.get('/', (req, res) => {
+  res.send('🚀 Smart Home Automation Backend is Running Successfully');
+});
+
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
